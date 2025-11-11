@@ -144,7 +144,7 @@ class Repo:
                 return 'branch', sha
             elif fullref == 'refs/tags/' + ref:
                 return 'tag', sha
-            elif fullref == ref and ref == 'HEAD':
+            elif (fullref == ref and ref == 'HEAD') or (ref in fullref and 'head' in ref):
                 return 'HEAD', sha
         return None, ref
 
